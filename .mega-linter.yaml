@@ -17,7 +17,7 @@ ENABLE_LINTERS:
   - MARKDOWN_MARKDOWNLINT
   - MARKDOWN_MARKDOWN_LINK_CHECK
   - MARKDOWN_MARKDOWN_TABLE_FORMATTER
-  # - XML_XML_LINT # Own Workflow is used
+  - XML_XMLLINT
   - YAML_YAMLLINT
   - YAML_PRETTIER
   - JSON_JSONLINT
@@ -43,3 +43,7 @@ MARKDOWN_MARKDOWNLINT_PRE_COMMANDS:
   - command: markdownlint --config .markdownlint-changelog.json CHANGELOG.md
     cwd: workspace
     continue_if_failed: false
+
+# Validate the repo manifest without inserting a DOCTYPE into the checkout.
+XML_XMLLINT_FILTER_REGEX_INCLUDE: '^default\.xml$'
+XML_XMLLINT_ARGUMENTS: --noout --dtdvalid default.dtd
